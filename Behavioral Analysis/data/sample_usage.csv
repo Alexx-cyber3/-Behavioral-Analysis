@@ -1,0 +1,8 @@
+timestamp,package_name,duration_seconds
+2026-02-01 10:00:00,com.instagram.android,1800
+2026-02-01 11:30:00,com.whatsapp,600
+2026-02-01 14:00:00,com.google.android.youtube,3600
+2026-02-01 23:45:00,com.netflix.mediaclient,7200
+2026-02-02 01:30:00,com.facebook.katana,1200
+2026-02-02 09:00:00,com.android.chrome,900
+2026-02-02 12:00:00,com.instagram.android,2400

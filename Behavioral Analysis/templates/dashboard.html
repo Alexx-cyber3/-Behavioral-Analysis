@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="col-12 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>📊 Analysis Dashboard</h1>
+        <a href="/" class="btn btn-outline-secondary">Back to Setup</a>
+    </div>
+
+    <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard" type="button" role="tab">Dashboard</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="profiling-tab" data-bs-toggle="tab" data-bs-target="#profiling" type="button" role="tab">🧠 Profiling</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="report-tab" data-bs-toggle="tab" data-bs-target="#report" type="button" role="tab">📑 Report</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="myTabContent">
+        <!-- Dashboard Tab -->
+        <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card p-3 text-center">
+                        <h5>Avg Daily Screen Time</h5>
+                        <h2 class="text-primary">{{ metrics.avg_daily_hours }} hrs</h2>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3 text-center">
+                        <h5>Late Night Sessions</h5>
+                        <h2 class="text-danger">{{ sleep_events }}</h2>
+                        <small class="text-muted">Usage between 11 PM and 5 AM</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3 text-center">
+                        <h5>Social Media Usage</h5>
+                        <h2 class="text-info">{{ social_stats.social_media_hours }} hrs</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <div id="chart_hourly"></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-3">
+                        <div id="chart_pie"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profiling Tab -->
+        <div class="tab-pane fade" id="profiling" role="tabpanel">
+            <div class="card p-4">
+                <h3>Emotional & Behavioral Profile</h3>
+                <hr>
+                <div class="mb-4">
+                    <h4>Current State: 
+                        <span class="badge {% if profile.risk_score >= 5 %}bg-danger{% elif profile.risk_score >= 3 %}bg-warning{% else %}bg-success{% endif %}">
+                            {{ profile.profile_category }}
+                        </span>
+                    </h4>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label">Risk Score: {{ profile.risk_score }} / 10</label>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar {% if profile.risk_score >= 5 %}bg-danger{% elif profile.risk_score >= 3 %}bg-warning{% else %}bg-success{% endif %}" 
+                             role="progressbar" style="width: {{ profile.risk_score * 10 }}%;"></div>
+                    </div>
+                </div>
+
+                <h4>Detected Indicators:</h4>
+                <ul class="list-group">
+                    {% if profile.indicators %}
+                        {% for ind in profile.indicators %}
+                            <li class="list-group-item list-group-item-warning">⚠️ {{ ind }}</li>
+                        {% endfor %}
+                    {% else %}
+                        <li class="list-group-item list-group-item-success">✅ No negative behavioral indicators detected.</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Report Tab -->
+        <div class="tab-pane fade" id="report" role="tabpanel">
+            <div class="card p-4 text-center">
+                <h3>Report Generation</h3>
+                <p>The PDF report has been generated based on the current analysis.</p>
+                <a href="/download-report" class="btn btn-success btn-lg">Download PDF Report</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var fig_hourly = {{ fig_hourly_json | safe }};
+    var fig_pie = {{ fig_pie_json | safe }};
+    
+    Plotly.newPlot('chart_hourly', fig_hourly.data, fig_hourly.layout);
+    Plotly.newPlot('chart_pie', fig_pie.data, fig_pie.layout);
+</script>
+{% endblock %}

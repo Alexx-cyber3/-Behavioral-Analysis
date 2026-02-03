@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="col-md-3 sidebar">
+    <h3>📱 Control Panel</h3>
+    <hr>
+    <form action="/analyze" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label">Data Source</label>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="data_source" id="simulated" value="Simulated Data" checked>
+                <label class="form-check-label" for="simulated">Simulated Data</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="data_source" id="upload" value="Upload Artifacts">
+                <label class="form-check-label" for="upload">Upload Artifacts</label>
+            </div>
+        </div>
+
+        <div id="upload_fields" style="display:none;">
+            <div class="mb-3">
+                <label for="usage_file" class="form-label">Upload Usage Stats (CSV)</label>
+                <input class="form-control" type="file" id="usage_file" name="usage_file">
+            </div>
+            <div class="mb-3">
+                <label for="calls_file" class="form-label">Upload Call Logs (CSV)</label>
+                <input class="form-control" type="file" id="calls_file" name="calls_file">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="days" class="form-label">Analysis Period (Days): <span id="days_val">7</span></label>
+            <input type="range" class="form-range" min="1" max="30" step="1" value="7" id="days" name="days" oninput="document.getElementById('days_val').innerText = this.value">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Start Analysis</button>
+    </form>
+</div>
+
+<div class="col-md-9 p-4">
+    <div class="card p-4">
+        <h1>📱 Behavioral and Emotional Profiling of Mobile Users</h1>
+        <hr>
+        <h3>Tool</h3>
+        <p>
+            The objective of the tool <strong>"Behavioral and Emotional Profiling of Mobile Users Using Artifacts"</strong> 
+            is to analyze mobile user behavior by examining usage artifacts collected from Android devices. 
+        </p>
+        <p>
+            Even after data deletion or application removal, mobile devices retain indirect artifacts such as usage logs, 
+            timestamps, and activity records. These artifacts are collected and analyzed to understand overall user behavior patterns. 
+            The system performs analysis in a secure and ethical manner without altering device integrity.
+        </p>
+        <div class="alert alert-info">
+            <strong>Note:</strong> This prototype uses simulated logical acquisition artifacts for demonstration.
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('input[name="data_source"]').forEach((elem) => {
+        elem.addEventListener("change", function(event) {
+            var uploadFields = document.getElementById("upload_fields");
+            if (event.target.value === "Upload Artifacts") {
+                uploadFields.style.display = "block";
+            } else {
+                uploadFields.style.display = "none";
+            }
+        });
+    });
+</script>
+{% endblock %}
